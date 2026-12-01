@@ -1,0 +1,15 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit"
+      ]
+    }
+  },
+  "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
+  "name": "aoc2026",
+  "runArgs": [
+    "--userns=keep-id"
+  ],
+  "updateRemoteUserUID": false
+}
