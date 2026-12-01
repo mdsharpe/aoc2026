@@ -4,12 +4,9 @@ var nums = System.IO.File.ReadAllLines(args[0])
     .Select(int.Parse)
     .GroupBy(o => o)
     .Select(g => (Value: g.Key, Count: g.Count()))
+    .OrderByDescending(o => o.Count)
+    .Select(o => o.Value)
     .ToArray();
 
-var result = nums
-    .OrderByDescending(o => o.Count)
-    .Take(3)
-    .Select(o => o.Value)
-    .Aggregate((a, b) => a * b);
-
-Console.WriteLine(result);
+Console.WriteLine(nums.Take(3).Aggregate((a, b) => a * b));
+Console.WriteLine(nums.Reverse().Take(3).Aggregate((a, b) => a * b));
